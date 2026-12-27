@@ -181,7 +181,8 @@ public final class IfCondition extends AttrNode {
 			cond = invert(cond.first());
 		}
 		if (cond.getMode() == Mode.TERNARY && cond.first().getMode() == Mode.NOT) {
-			cond = invert(cond);
+			// '!a ? b : c' => 'a ? c : b'
+			cond = ternary(cond.first().first(), cond.third(), cond.second());
 		}
 
 		// for condition with a lot of negations => make invert
